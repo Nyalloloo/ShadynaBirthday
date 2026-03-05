@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>meow</title>
+    <link rel="stylesheet" href="css/meow.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <div class="section left-img">
+            <div class="box"><img src="img/6145653362683219703.jpg" alt="Memory 1"></div>
+            <div class="text-lines">
+                <div class="line">Happy 2 decades awakk. Not a teenager anymore.</div>
+                <div class="line">Semoga always happy and hope ur dreams come true.</div>
+                <div class="line">also i hope u dapat dean list and cepat kaya, aaminnn.</div>
+            </div>
+        </div>
+
+        <div class="section right-img">
+            <div class="text-lines">
+                <div class="line">My first time wishing someone guna website skskks.&nbsp; &nbsp;</div>
+                <div class="line">almost a year kita relay, and im glad awak still sayang&nbsp;&nbsp;</div>
+                <div class="line">and layan perangai random kita, tenkiu awakk.&nbsp; &nbsp; &nbsp;</div>
+</div>
+            <div class="box"><img src="img/6145653362683219723.jpg" alt="Memory 2"></div>
+        </div>
+
+        <div class="section left-img">
+          <div class="box"><img src="img/IMG_4600.JPG" alt="Memory 1"></div>
+          <div class="text-lines">
+            <div class="line">Hadiah birthday awak kita belikan lambat sikit yee,&nbsp; &nbsp;</div>
+            <div class="line">kita dah tau nak beli ape heheh. Sorry idk how to wish&nbsp;&nbsp;</div>
+            <div class="line">someone properly, i hope this unperfect website will &nbsp;</div>
+            <div class="line">make u smile. Lastly, Love u more yayanggg:3&nbsp;</div>
+          </div>
+        </div>
+        <div class="slider-container">
+          <button class="nav-btn prev" id="prevBtn">❮</button>
+            <div class="slider-wrapper">
+                <div class="slider-content" id="slider">
+                    <div class="box small"><img src="img/6145653362683219702.jpg"></div>
+                    <div class="box small"><img src="img/6145653362683219712.jpg"></div>
+                    <div class="box small"><img src="img/6145653362683219713.jpg"></div>
+                    <div class="box small"><img src="img/6145653362683219718.jpg"></div>
+                    <div class="box small"><img src="img/6145653362683219711.jpg"></div>
+					 <div class="box small"><img src="img/6145653362683219714.jpg"></div>
+					 <div class="box small"><img src="img/6145653362683219710.jpg"></div>
+					 <div class="box small"><img src="img/6145653362683219716.jpg"></div>
+					<div class="box small"><img src="img/6145653362683219717.jpg"></div>
+					<div class="box small"><img src="img/6145653362683219698.jpg"></div>
+					<div class="box small"><img src="img/6145653362683219722.jpg"></div>
+					<div class="box small"><img src="img/6145653362683219701.jpg"></div>
+					<div class="box small"><img src="img/6145653362683219720.jpg"></div>
+					<div class="box small"><img src="img/6145653362683219721.jpg"></div>
+					<div class="box small"><img src="img/6145622941429861821.jpg"></div>
+                </div>
+            </div>
+            <button class="nav-btn next" id="nextBtn">❯</button>
+        </div>
+<a href="index.html" class="back-btn">Go Back</a>
+    </div>
+
+    <div id="photoModal" class="modal">
+        <img class="modal-content" id="fullImg">
+    </div>
+
+    <script>
+        // --- Slider Logic ---
+        const slider = document.getElementById('slider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        nextBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: 250, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: -250, behavior: 'smooth' });
+        });
+
+        // --- Zoom Modal Logic ---
+        const modal = document.getElementById("photoModal");
+        const modalImg = document.getElementById("fullImg");
+
+        document.querySelectorAll('.box img').forEach(img => {
+            img.onclick = function() {
+                modal.style.display = "flex";
+                modalImg.src = this.src;
+            }
+        });
+
+        modal.onclick = function(e) {
+            if (e.target !== modalImg) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

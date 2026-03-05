@@ -1,0 +1,128 @@
+/* General Setup */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff0f5; /* Subtle soft pink blush */
+    font-family: 'Fredoka One', cursive;
+    overflow: hidden;
+}
+
+/* The Pink Slanted Lines Background - Now Animated */
+.bg-pattern {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 70px,
+        #bc4077 70px,
+        #bc4077 76px
+    );
+    z-index: -1;
+    opacity: 0.15; /* Softer opacity so it's not distracting */
+    animation: bgMove 20s linear infinite;
+}
+
+@keyframes bgMove {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 100px); }
+}
+
+/* Centered Content Container */
+.main-content {
+    text-align: center;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.4); /* Glass blur effect */
+    padding: 40px;
+    border-radius: 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+/* The Heart Shape - Added Floating Animation */
+.heart-box {
+    position: relative;
+    padding: 60px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart-box::before {
+    content: "❤";
+    font-size: 280px;
+    color: #bc4077;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    filter: drop-shadow(0 10px 15px rgba(188, 64, 119, 0.3));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.title {
+    color: white;
+    font-size: 3.5rem;
+    /* Layered shadow for a 3D sticker look */
+    text-shadow: 3px 3px 0px #8a2e56, 6px 6px 15px rgba(0,0,0,0.1); 
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* The Button Styling */
+.button-link {
+    text-decoration: none;
+}
+
+.open-btn {
+    background-color: #bc4077;
+    color: white;
+    border: none;
+    padding: 15px 70px;
+    font-size: 2.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Fredoka One', cursive;
+    box-shadow: 0 8px 0px #8a2e56; /* 3D Depth */
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* --- THE HOVER & CLICK EFFECTS --- */
+.open-btn:hover {
+    transform: translateY(-4px); /* Lift up */
+    background-color: #d64b8a; 
+    box-shadow: 0 12px 0px #8a2e56, 0 10px 20px rgba(188, 64, 119, 0.4);
+}
+
+.open-btn:active {
+    transform: translateY(4px); /* Press down */
+    box-shadow: 0 2px 0px #8a2e56;
+}
+
+/* Small bounce and tilt for the cat icon */
+.icon img {
+    width: 150px;
+    border: 5px solid white;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+}
